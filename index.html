@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIを使うための基礎用語270語 - 教科書</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --accent-basic: #3b82f6;
+            --accent-applied: #10b981;
+            --accent-advanced: #8b5cf6;
+            --accent-new: #f59e0b;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-lg: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* ヘッダー */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-basic);
+        }
+
+        .version-badge {
+            font-size: 10px;
+            background: var(--accent-new);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            padding: 8px 12px 8px 36px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            width: 250px;
+            font-size: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .icon-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--accent-basic);
+            color: white;
+            border-color: var(--accent-basic);
+        }
+
+        /* 進捗バー */
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .progress-bar {
+            width: 120px;
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-basic), var(--accent-applied));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            min-width: 60px;
+        }
+
+        /* サイドバー */
+        .sidebar {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            width: 280px;
+            height: calc(100vh - 64px);
+            background: var(--bg-primary);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 20px 0;
+            z-index: 90;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-section {
+            padding: 8px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .nav-item.active {
+            background: var(--bg-secondary);
+            border-right: 3px solid var(--accent-basic);
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+        .nav-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: var(--bg-secondary);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .youtube-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 16px;
+            padding: 10px 12px;
+            background: #ff0000;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .youtube-link:hover {
+            opacity: 0.9;
+        }
+
+        /* メインコンテンツ */
+        .main {
+            margin-left: 280px;
+            margin-top: 64px;
+            padding: 24px;
+            min-height: calc(100vh - 64px);
+        }
+
+        /* チュートリアルモーダル */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: 24px 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .tutorial-step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-basic);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .modal-footer {
+            padding: 0 24px 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-basic);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        /* フィルターバー */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-basic);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-basic);
+            color: white;
+            border-color: var(--accent-basic);
+        }
+
+        .filter-btn.basic.active { background: var(--accent-basic); border-color: var(--accent-basic); }
+        .filter-btn.applied.active { background: var(--accent-applied); border-color: var(--accent-applied); }
+        .filter-btn.advanced.active { background: var(--accent-advanced); border-color: var(--accent-advanced); }
+        .filter-btn.new.active { background: var(--accent-new); border-color: var(--accent-new); }
+
+        /* 更新情報バナー */
+        .update-banner {
+            background: linear-gradient(135deg, var(--accent-new), #f97316);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .update-banner-icon {
+            font-size: 24px;
+        }
+
+        .update-banner-content h3 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .update-banner-content p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* セクション */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .section-icon {
+            font-size: 28px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-badge {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .section-badge.basic { background: var(--accent-basic); }
+        .section-badge.applied { background: var(--accent-applied); }
+        .section-badge.advanced { background: var(--accent-advanced); }
+
+        .section-youtube {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: #ff0000;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .section-youtube:hover {
+            opacity: 0.9;
+        }
+
+        /* カードグリッド */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        /* カード */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card.is-new {
+            border-color: var(--accent-new);
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent-new);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .card-title-area {
+            flex: 1;
+        }
+
+        .card-english {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-reading {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .card-meaning-short {
+            font-size: 0.9rem;
+            color: var(--accent-basic);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--accent-basic);
+            color: white;
+            border-color: var(--accent-basic);
+        }
+
+        .action-btn.speaking {
+            background: var(--accent-applied);
+            color: white;
+            border-color: var(--accent-applied);
+        }
+
+        .check-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .check-btn.checked {
+            background: var(--accent-applied);
+            border-color: var(--accent-applied);
+            color: white;
+        }
+
+        .expand-icon {
+            font-size: 20px;
+            color: var(--text-secondary);
+            transition: transform 0.3s;
+        }
+
+        .expand-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .card-body {
+            padding: 0 16px 16px;
+            display: none;
+        }
+
+        .card-body.open {
+            display: block;
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-basic);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        .card-example {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 12px;
+            position: relative;
+        }
+
+        .example-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .example-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .example-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .example-btn {
+            padding: 4px 10px;
+            font-size: 11px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .example-btn:hover {
+            background: var(--accent-basic);
+            color: white;
+            border-color: var(--accent-basic);
+        }
+
+        .example-btn.try-btn {
+            background: var(--accent-applied);
+            color: white;
+            border-color: var(--accent-applied);
+        }
+
+        .example-btn.try-btn:hover {
+            opacity: 0.9;
+        }
+
+        .example-text {
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .example-tip {
+            margin-top: 10px;
+            padding: 10px;
+            background: var(--bg-card);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--accent-basic);
+        }
+
+        /* 使い方セクション */
+        .tips-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .tips-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .tip-card {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .tip-card .tip-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .tip-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--accent-basic);
+        }
+
+        .tip-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* モバイル対応 */
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .search-input {
+                width: 120px;
+            }
+
+            .progress-container {
+                display: none;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 1rem;
+            }
+
+            .section-youtube {
+                margin-left: 0;
+                margin-top: 8px;
+            }
+        }
+
+        /* オーバーレイ */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 80;
+        }
+
+        .overlay.open {
+            display: block;
+        }
+
+        /* スクロールトップボタン */
+        .scroll-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent-basic);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        /* 空の状態 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* 速度コントロール */
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 8px;
+            background: var(--bg-card);
+            border-radius: 6px;
+        }
+
+        .speed-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .speed-btn {
+            padding: 4px 8px;
+            font-size: 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-secondary);
+            cursor: pointer;
+        }
+
+        .speed-btn.active {
+            background: var(--accent-basic);
+            color: white;
+            border-color: var(--accent-basic);
+        }
+
+        /* 印刷用CSS */
+        @media print {
+            .header, .sidebar, .filter-bar, .modal-overlay, .scroll-top, .action-btn, .check-btn, .example-buttons {
+                display: none !important;
+            }
+
+            .main {
+                margin: 0;
+                padding: 20px;
+            }
+
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+                margin-bottom: 16px;
+            }
+
+            .card-body {
+                display: block !important;
+            }
+
+            .card-grid {
+                display: block;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body x-data="app()" :class="{ 'dark': darkMode }">
+
+    <!-- チュートリアルモーダル -->
+    <div class="modal-overlay" x-show="showTutorial" x-cloak>
+        <div class="modal" @click.away="closeTutorial()">
+            <div class="modal-header">
+                <h2 class="modal-title">はじめての方へ</h2>
+                <button class="modal-close" @click="closeTutorial()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="tutorial-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>用語カードをクリック</h4>
+                        <p>カードをクリックすると、詳しい説明とプロンプト例が表示されます</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>プロンプト例を「コピー」</h4>
+                        <p>「コピー」ボタンでプロンプト例をクリップボードにコピーできます</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>「試してみる」でAIに送信</h4>
+                        <p>緑の「試す」ボタンを押すと、ChatGPTが開きます。コピーしたプロンプトを貼り付けて試しましょう！</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>習得したらチェック</h4>
+                        <p>理解した用語は○ボタンでチェック。進捗が保存され、次回も引き継がれます</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>🔊で読み上げ</h4>
+                        <p>スピーカーボタンで用語を読み上げます。英語の発音確認に便利！</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" @click="closeTutorial()">はじめる</button>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary);">
+                    <input type="checkbox" x-model="dontShowAgain"> 次回から表示しない
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" @click="sidebarOpen = !sidebarOpen">
+                <span x-text="sidebarOpen ? '✕' : '☰'"></span>
+            </button>
+            <div class="logo">AI用語270語</div>
+            <span class="version-badge">2025年1月版</span>
+        </div>
+        <div class="header-right">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    class="search-input"
+                    placeholder="用語を検索..."
+                    x-model="searchQuery"
+                >
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" :style="'width: ' + progressPercent + '%'"></div>
+                </div>
+                <span class="progress-text" x-text="checkedCount + '/' + totalCount + ' 習得'"></span>
+            </div>
+            <button class="icon-btn" @click="showTutorial = true" title="使い方">❓</button>
+            <button class="icon-btn" @click="darkMode = !darkMode" :title="darkMode ? 'ライトモード' : 'ダークモード'">
+                <span x-text="darkMode ? '☀️' : '🌙'"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- オーバーレイ -->
+    <div class="overlay" :class="{ 'open': sidebarOpen }" @click="sidebarOpen = false"></div>
+
+    <!-- サイドバー -->
+    <aside class="sidebar" :class="{ 'open': sidebarOpen }">
+        <a class="youtube-link" href="https://www.youtube.com/results?search_query=AI+%E5%85%A5%E9%96%80+%E5%88%9D%E5%BF%83%E8%80%85" target="_blank">
+            ▶ YouTubeで「AI入門」を検索
+        </a>
+
+        <div class="sidebar-section">基礎</div>
+        <template x-for="cat in categories.filter(c => c.level === 'basic')" :key="cat.id">
+            <a class="nav-item" :class="{ 'active': activeCategory === cat.id }" @click="scrollToSection(cat.id)">
+                <span class="nav-icon" x-text="cat.icon"></span>
+                <span x-text="cat.name"></span>
+                <span class="nav-count" x-text="getCategoryCount(cat.id)"></span>
+            </a>
+        </template>
+
+        <div class="sidebar-section">応用</div>
+        <template x-for="cat in categories.filter(c => c.level === 'applied')" :key="cat.id">
+            <a class="nav-item" :class="{ 'active': activeCategory === cat.id }" @click="scrollToSection(cat.id)">
+                <span class="nav-icon" x-text="cat.icon"></span>
+                <span x-text="cat.name"></span>
+                <span class="nav-count" x-text="getCategoryCount(cat.id)"></span>
+            </a>
+        </template>
+
+        <div class="sidebar-section">専門・最新</div>
+        <template x-for="cat in categories.filter(c => c.level === 'advanced')" :key="cat.id">
+            <a class="nav-item" :class="{ 'active': activeCategory === cat.id }" @click="scrollToSection(cat.id)">
+                <span class="nav-icon" x-text="cat.icon"></span>
+                <span x-text="cat.name"></span>
+                <span class="nav-count" x-text="getCategoryCount(cat.id)"></span>
+            </a>
+        </template>
+    </aside>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+        <!-- 更新情報バナー -->
+        <div class="update-banner" x-show="!searchQuery && filterLevel === 'all'">
+            <div class="update-banner-icon">🆕</div>
+            <div class="update-banner-content">
+                <h3>2025年1月 アップデート</h3>
+                <p>最新トレンド20語を追加！Agentic AI、MCP、Vibe Coding、推論モデルなど</p>
+            </div>
+        </div>
+
+        <!-- 使い方ヒント -->
+        <div class="tips-section" x-show="!searchQuery && filterLevel === 'all'">
+            <div class="tips-title">💡 この教科書の使い方</div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">👆</div>
+                    <h4>カードをタップ</h4>
+                    <p>詳しい説明とプロンプト例を表示</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📋</div>
+                    <h4>コピー&試す</h4>
+                    <p>プロンプト例をAIで試せます</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🔊</div>
+                    <h4>読み上げ</h4>
+                    <p>英語の発音を確認できます</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">✅</div>
+                    <h4>習得チェック</h4>
+                    <p>進捗が自動で保存されます</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- フィルターバー -->
+        <div class="filter-bar">
+            <button class="filter-btn" :class="{ 'active': filterLevel === 'all' }" @click="filterLevel = 'all'">
+                すべて
+            </button>
+            <button class="filter-btn basic" :class="{ 'active': filterLevel === 'basic' }" @click="filterLevel = 'basic'">
+                基礎
+            </button>
+            <button class="filter-btn applied" :class="{ 'active': filterLevel === 'applied' }" @click="filterLevel = 'applied'">
+                応用
+            </button>
+            <button class="filter-btn advanced" :class="{ 'active': filterLevel === 'advanced' }" @click="filterLevel = 'advanced'">
+                専門
+            </button>
+            <button class="filter-btn new" :class="{ 'active': filterLevel === 'new' }" @click="filterLevel = 'new'">
+                🆕 新着20語
+            </button>
+            <button class="filter-btn" :class="{ 'active': filterLevel === 'unchecked' }" @click="filterLevel = 'unchecked'">
+                未習得のみ
+            </button>
+        </div>
+
+        <!-- 検索結果が0の場合 -->
+        <div class="empty-state" x-show="filteredTerms.length === 0">
+            <div class="icon">🔍</div>
+            <p>該当する用語が見つかりませんでした</p>
+        </div>
+
+        <!-- カテゴリ別セクション -->
+        <template x-for="cat in filteredCategories" :key="cat.id">
+            <section class="section" :id="cat.id">
+                <div class="section-header">
+                    <span class="section-icon" x-text="cat.icon"></span>
+                    <h2 class="section-title" x-text="cat.name"></h2>
+                    <span class="section-badge" :class="cat.level" x-text="getLevelLabel(cat.level)"></span>
+                    <a class="section-youtube" :href="cat.youtubeSearch" target="_blank">
+                        ▶ YouTube検索
+                    </a>
+                </div>
+                <div class="card-grid">
+                    <template x-for="term in getTermsByCategory(cat.id)" :key="term.id">
+                        <div class="card" :class="{ 'is-new': term.isNew }">
+                            <span class="new-badge" x-show="term.isNew">NEW</span>
+                            <div class="card-header" @click="toggleCard(term.id)">
+                                <div class="card-title-area">
+                                    <div class="card-english" x-text="term.english"></div>
+                                    <div class="card-reading" x-text="term.reading"></div>
+                                    <div class="card-meaning-short" x-text="term.meaning"></div>
+                                </div>
+                                <div class="card-actions">
+                                    <button
+                                        class="action-btn"
+                                        :class="{ 'speaking': speakingId === term.id }"
+                                        @click.stop="speak(term)"
+                                        title="読み上げ"
+                                    >🔊</button>
+                                    <button
+                                        class="check-btn"
+                                        :class="{ 'checked': isChecked(term.id) }"
+                                        @click.stop="toggleCheck(term.id)"
+                                        title="習得チェック"
+                                    >
+                                        <span x-show="isChecked(term.id)">✓</span>
+                                    </button>
+                                    <span class="expand-icon" :class="{ 'open': openCards.includes(term.id) }">▼</span>
+                                </div>
+                            </div>
+                            <div class="card-body" :class="{ 'open': openCards.includes(term.id) }">
+                                <p class="card-description" x-text="term.description"></p>
+                                <a class="card-link" x-show="term.link" :href="term.link" target="_blank">
+                                    🔗 公式サイトを開く
+                                </a>
+                                <div class="card-example" x-show="term.example">
+                                    <div class="example-header">
+                                        <div class="example-label">プロンプト例</div>
+                                        <div class="example-buttons">
+                                            <button class="example-btn" @click="copyText(term.example)">📋 コピー</button>
+                                            <button class="example-btn try-btn" @click="tryInChatGPT(term.example)">▶ 試す</button>
+                                        </div>
+                                    </div>
+                                    <div class="example-text" x-text="term.example"></div>
+                                    <div class="example-tip">
+                                        💡 「コピー」→「試す」でChatGPTが開きます。貼り付けて送信してみましょう！
+                                    </div>
+                                </div>
+                                <div class="speed-control" x-show="openCards.includes(term.id)">
+                                    <span class="speed-label">読み上げ速度:</span>
+                                    <button class="speed-btn" :class="{ 'active': speechRate === 0.8 }" @click="speechRate = 0.8">遅い</button>
+                                    <button class="speed-btn" :class="{ 'active': speechRate === 1.0 }" @click="speechRate = 1.0">普通</button>
+                                    <button class="speed-btn" :class="{ 'active': speechRate === 1.2 }" @click="speechRate = 1.2">速い</button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </section>
+        </template>
+    </main>
+
+    <!-- スクロールトップボタン -->
+    <button class="scroll-top" :class="{ 'show': showScrollTop }" @click="scrollToTop()">↑</button>
+
+    <script>
+        function app() {
+            return {
+                darkMode: localStorage.getItem('darkMode') === 'true',
+                sidebarOpen: false,
+                searchQuery: '',
+                filterLevel: 'all',
+                activeCategory: '',
+                openCards: [],
+                checkedTerms: JSON.parse(localStorage.getItem('checkedTerms') || '[]'),
+                showScrollTop: false,
+                showTutorial: localStorage.getItem('hideTutorial') !== 'true',
+                dontShowAgain: false,
+                speakingId: null,
+                speechRate: 1.0,
+
+                categories: [
+                    { id: 'ai-basic', name: 'AI基本用語', icon: '🤖', level: 'basic', youtubeSearch: 'https://www.youtube.com/results?search_query=AI+%E5%9F%BA%E7%A4%8E+%E5%88%9D%E5%BF%83%E8%80%85' },
+                    { id: 'llm', name: '生成AI・LLM', icon: '💬', level: 'basic', youtubeSearch: 'https://www.youtube.com/results?search_query=ChatGPT+%E4%BD%BF%E3%81%84%E6%96%B9+%E5%85%A5%E9%96%80' },
+                    { id: 'prompt', name: 'プロンプト', icon: '✍️', level: 'basic', youtubeSearch: 'https://www.youtube.com/results?search_query=%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88+%E6%9B%B8%E3%81%8D%E6%96%B9+%E3%82%B3%E3%83%84' },
+                    { id: 'programming', name: 'プログラミング', icon: '💻', level: 'applied', youtubeSearch: 'https://www.youtube.com/results?search_query=Python+%E5%85%A5%E9%96%80+AI' },
+                    { id: 'web-api', name: 'Web・API', icon: '🌐', level: 'applied', youtubeSearch: 'https://www.youtube.com/results?search_query=API+%E3%81%A8%E3%81%AF+%E5%88%9D%E5%BF%83%E8%80%85' },
+                    { id: 'data', name: 'データ関連', icon: '📊', level: 'applied', youtubeSearch: 'https://www.youtube.com/results?search_query=%E3%83%87%E3%83%BC%E3%82%BF%E5%88%86%E6%9E%90+%E5%85%A5%E9%96%80' },
+                    { id: 'tools', name: 'AIツール', icon: '🛠️', level: 'applied', youtubeSearch: 'https://www.youtube.com/results?search_query=AI%E3%83%84%E3%83%BC%E3%83%AB+%E3%81%8A%E3%81%99%E3%81%99%E3%82%81+2024' },
+                    { id: 'business', name: 'ビジネス用語', icon: '💼', level: 'advanced', youtubeSearch: 'https://www.youtube.com/results?search_query=AI+%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E6%B4%BB%E7%94%A8' },
+                    { id: 'verbs', name: 'AI指示動詞', icon: '📝', level: 'advanced', youtubeSearch: 'https://www.youtube.com/results?search_query=ChatGPT+%E6%8C%87%E7%A4%BA+%E3%82%B3%E3%83%84' },
+                    { id: 'safety', name: '安全・リスク', icon: '🛡️', level: 'advanced', youtubeSearch: 'https://www.youtube.com/results?search_query=AI+%E3%83%AA%E3%82%B9%E3%82%AF+%E6%B3%A8%E6%84%8F%E7%82%B9' },
+                    { id: 'trends', name: '2025年トレンド', icon: '🚀', level: 'advanced', youtubeSearch: 'https://www.youtube.com/results?search_query=AI+%E6%9C%80%E6%96%B0%E3%83%88%E3%83%AC%E3%83%B3%E3%83%89+2025' }
+                ],
+
+                terms: [
+                    // === AI基本用語 ===
+                    { id: 1, category: 'ai-basic', english: 'AI (Artificial Intelligence)', reading: 'エーアイ', meaning: '人工知能', description: '人間の知能を模倣したコンピュータシステム。学習、推論、問題解決などを行います。ChatGPTやClaudeなどの対話AIもAIの一種です。', example: 'AIを使って文章を要約してください', link: '' },
+                    { id: 2, category: 'ai-basic', english: 'Machine Learning', reading: 'マシンラーニング', meaning: '機械学習', description: 'データからパターンを学習し、予測や判断ができるようになる技術。人間がルールを教えなくても、データから自動的に学びます。', example: '', link: '' },
+                    { id: 3, category: 'ai-basic', english: 'Deep Learning', reading: 'ディープラーニング', meaning: '深層学習', description: '多層のニューラルネットワークを使った機械学習の一種。画像認識や自然言語処理で高い精度を発揮します。', example: '', link: '' },
+                    { id: 4, category: 'ai-basic', english: 'Model', reading: 'モデル', meaning: 'AIの学習済みプログラム', description: '大量のデータで学習済みのAIプログラム。GPT-4、Claude 3、Geminiなどがモデル名です。', example: '最新のモデルを使うと精度が上がります', link: '' },
+                    { id: 5, category: 'ai-basic', english: 'Training', reading: 'トレーニング', meaning: 'AIの学習', description: 'AIにデータを与えて学習させるプロセス。大量のテキストや画像を読み込ませます。', example: '', link: '' },
+                    { id: 6, category: 'ai-basic', english: 'Parameter', reading: 'パラメータ', meaning: 'AIの設定値', description: 'AIモデルの内部設定値。GPT-4は数千億のパラメータを持つと言われています。', example: 'temperatureパラメータを0.7に設定する', link: '' },
+                    { id: 7, category: 'ai-basic', english: 'Output', reading: 'アウトプット', meaning: '出力・結果', description: 'AIが生成した結果。テキスト、画像、コードなど様々な形式があります。', example: '', link: '' },
+                    { id: 8, category: 'ai-basic', english: 'Input', reading: 'インプット', meaning: '入力', description: 'AIに与えるデータや指示。プロンプトもinputの一種です。', example: '', link: '' },
+                    { id: 9, category: 'ai-basic', english: 'Accuracy', reading: 'アキュラシー', meaning: '精度', description: 'AIの予測や判断がどれだけ正確かを示す指標。100%に近いほど高精度です。', example: '', link: '' },
+                    { id: 10, category: 'ai-basic', english: 'Bias', reading: 'バイアス', meaning: '偏り', description: 'AIが持つ偏見や偏り。学習データの偏りが原因で生じることがあります。', example: '', link: '' },
+
+                    // === 生成AI・LLM ===
+                    { id: 11, category: 'llm', english: 'LLM (Large Language Model)', reading: 'エルエルエム', meaning: '大規模言語モデル', description: '大量のテキストデータで学習した言語AI。ChatGPT、Claude、Geminiなどが代表例。文章の理解と生成が得意です。', example: 'LLMを使って記事を自動生成する', link: '' },
+                    { id: 12, category: 'llm', english: 'Generative AI', reading: 'ジェネレーティブAI', meaning: '生成AI', description: '新しいコンテンツ（文章、画像、音楽など）を生成できるAI。クリエイティブな作業を支援します。', example: '生成AIで商品説明文を作成する', link: '' },
+                    { id: 13, category: 'llm', english: 'Prompt', reading: 'プロンプト', meaning: 'AIへの指示・質問文', description: 'AIに何をしてほしいかを伝える文章。プロンプトの質がAIの回答の質を決めます。', example: '以下の文章を300文字以内で要約してください', link: '' },
+                    { id: 14, category: 'llm', english: 'Response', reading: 'レスポンス', meaning: 'AIの回答', description: 'プロンプトに対してAIが返す回答。出力（Output）とも言います。', example: '', link: '' },
+                    { id: 15, category: 'llm', english: 'Token', reading: 'トークン', meaning: 'テキストの最小単位', description: 'AIがテキストを処理する際の単位。英語では約4文字=1トークン、日本語は1文字=約1トークン。料金計算にも使われます。', example: 'この文章は約500トークンです', link: '' },
+                    { id: 16, category: 'llm', english: 'Context Window', reading: 'コンテクストウィンドウ', meaning: 'AIが一度に処理できる文字量', description: 'AIが一度に読み込めるトークン数の上限。大きいほど長い文章を扱えます。Claude 3は20万トークン対応。', example: '', link: '' },
+                    { id: 17, category: 'llm', english: 'Hallucination', reading: 'ハルシネーション', meaning: 'AIが嘘をつくこと', description: 'AIがもっともらしいが事実ではない情報を生成すること。「幻覚」とも訳されます。必ず出力の事実確認をしましょう。', example: '', link: '' },
+                    { id: 18, category: 'llm', english: 'Knowledge Cutoff', reading: 'ナレッジカットオフ', meaning: '学習データの期限', description: 'AIが学習したデータの最終日。これ以降の情報は知りません。「2023年4月までの情報で回答します」のように表示されます。', example: 'このモデルの知識は2024年1月までです', link: '', isNew: true },
+                    { id: 19, category: 'llm', english: 'Temperature', reading: 'テンペラチャー', meaning: '回答のランダム性', description: '出力の創造性を調整するパラメータ。0に近いと一貫性のある回答、1に近いと多様な回答になります。', example: 'temperatureを0.2に設定して一貫性のある回答を得る', link: '' },
+                    { id: 20, category: 'llm', english: 'Multimodal', reading: 'マルチモーダル', meaning: '複数形式対応', description: 'テキストだけでなく、画像、音声、動画など複数の形式を扱えるAI。GPT-4V、Claude 3などが対応。', example: '画像を添付して「この図を説明して」と指示する', link: '' },
+                    { id: 21, category: 'llm', english: 'RAG', reading: 'ラグ', meaning: '検索拡張生成', description: 'Retrieval-Augmented Generationの略。外部データを検索してAIの回答に組み込む技術。最新情報や社内データの活用に有効。', example: '社内文書をRAGで検索してAIに回答させる', link: '' },
+                    { id: 22, category: 'llm', english: 'Fine-tuning', reading: 'ファインチューニング', meaning: '追加学習', description: '既存のAIモデルに追加のデータで学習させ、特定の用途に適応させること。', example: '自社データでfine-tuningしたモデルを作る', link: '' },
+                    { id: 23, category: 'llm', english: 'Embedding', reading: 'エンベディング', meaning: 'テキストの数値化', description: 'テキストを数値（ベクトル）に変換すること。意味が近い言葉は近い数値になります。検索やRAGに使用。', example: '', link: '' },
+                    { id: 24, category: 'llm', english: 'API', reading: 'エーピーアイ', meaning: 'プログラムの連携口', description: 'Application Programming Interfaceの略。プログラムからAIを呼び出すための接続口。', example: 'OpenAI APIを使ってアプリにAIを組み込む', link: '' },
+                    { id: 25, category: 'llm', english: 'Streaming', reading: 'ストリーミング', meaning: 'リアルタイム出力', description: 'AIの回答を一度に全部ではなく、少しずつリアルタイムで表示する方式。', example: '', link: '' },
+
+                    // === プロンプトエンジニアリング ===
+                    { id: 26, category: 'prompt', english: 'Prompt Engineering', reading: 'プロンプトエンジニアリング', meaning: '効果的な指示の作り方', description: 'AIから望ましい回答を引き出すためのプロンプトの設計技術。AIを使いこなすための最重要スキルです。', example: '', link: '' },
+                    { id: 27, category: 'prompt', english: 'Zero-shot', reading: 'ゼロショット', meaning: '例なしで指示', description: '例を示さずに直接指示を出す方法。シンプルなタスクに適しています。', example: '以下の文章を英語に翻訳してください', link: '' },
+                    { id: 28, category: 'prompt', english: 'Few-shot', reading: 'フューショット', meaning: '数例を示して指示', description: '2〜5個程度の例を示してから指示を出す方法。複雑なタスクの精度が向上します。', example: '例1: 良い天気ですね → ポジティブ\n例2: 最悪だ → ネガティブ\n判定: 今日は楽しかった', link: '' },
+                    { id: 29, category: 'prompt', english: 'Chain of Thought', reading: 'チェインオブソート', meaning: '思考の連鎖', description: 'AIに段階的に考えさせる技法。「ステップバイステップで考えて」と指示すると精度が上がります。', example: 'この問題をステップバイステップで考えてください', link: '' },
+                    { id: 30, category: 'prompt', english: 'Role / Persona', reading: 'ロール / ペルソナ', meaning: '役割設定', description: 'AIに特定の専門家や人物として振る舞わせる設定。回答の質と一貫性が向上します。', example: 'あなたは10年経験のあるマーケターです', link: '' },
+                    { id: 31, category: 'prompt', english: 'System Prompt', reading: 'システムプロンプト', meaning: 'AIの基本設定', description: 'AIの性格や役割を事前に設定する指示。ユーザーには見えない設定です。', example: 'System: あなたは親切なカスタマーサポート担当です', link: '' },
+                    { id: 32, category: 'prompt', english: 'Constraint', reading: 'コンストレイント', meaning: '制約条件', description: '出力に対する制限や条件。文字数、形式、禁止事項などを指定します。', example: '500文字以内で、専門用語を使わずに説明して', link: '' },
+                    { id: 33, category: 'prompt', english: 'Format', reading: 'フォーマット', meaning: '出力形式', description: '回答の形式を指定すること。箇条書き、表、JSON形式など目的に合わせて指定します。', example: '回答は以下のJSON形式で出力してください', link: '' },
+                    { id: 34, category: 'prompt', english: 'Markdown', reading: 'マークダウン', meaning: '文書の書式記法', description: '簡単な記号で文書を装飾する記法。AIへの出力形式指定や、AIの回答形式としてよく使われます。', example: '# 見出し、**太字**、- 箇条書き', link: '' },
+                    { id: 35, category: 'prompt', english: 'Delimiter', reading: 'デリミタ', meaning: '区切り文字', description: 'プロンプト内の異なるセクションを区切る記号。「---」「###」「"""」などを使います。', example: '---以下の文章を要約---\n(本文)', link: '' },
+                    { id: 36, category: 'prompt', english: 'Iterate / Refine', reading: 'イテレート / リファイン', meaning: '繰り返し改善', description: 'プロンプトや回答を何度も修正して最適化すること。一度で完璧な結果は得られません。', example: 'もう少しカジュアルな表現に書き直して', link: '' },
+
+                    // === プログラミング基礎 ===
+                    { id: 37, category: 'programming', english: 'Code', reading: 'コード', meaning: 'プログラムの文章', description: 'コンピュータへの指示を書いた文章。AIにコードを書いてもらうことができます。', example: 'Pythonでファイル読み込みのコードを書いて', link: '' },
+                    { id: 38, category: 'programming', english: 'Script', reading: 'スクリプト', meaning: '簡易プログラム', description: '自動化などのための比較的短いプログラム。複雑なソフトウェアより手軽に作れます。', example: '', link: '' },
+                    { id: 39, category: 'programming', english: 'Function', reading: 'ファンクション', meaning: '関数', description: '特定の処理をまとめたもの。同じ処理を何度も書かずに済みます。', example: 'def calculate_tax(price): のような関数', link: '' },
+                    { id: 40, category: 'programming', english: 'Variable', reading: 'バリアブル', meaning: '変数', description: 'データを入れる箱のようなもの。name = "田中"のように値を保存します。', example: '', link: '' },
+                    { id: 41, category: 'programming', english: 'String', reading: 'ストリング', meaning: '文字列', description: '文字の並び。"Hello"のようにクォーテーションで囲みます。', example: '', link: '' },
+                    { id: 42, category: 'programming', english: 'Array / List', reading: 'アレイ / リスト', meaning: '配列', description: '複数のデータを順番に並べたもの。[1, 2, 3]や["a", "b", "c"]のように書きます。', example: '', link: '' },
+                    { id: 43, category: 'programming', english: 'Object / Dictionary', reading: 'オブジェクト / ディクショナリー', meaning: '辞書型', description: 'キーと値のペアでデータを管理する形式。{"name": "田中", "age": 30}のように書きます。', example: '', link: '' },
+                    { id: 44, category: 'programming', english: 'Loop', reading: 'ループ', meaning: '繰り返し処理', description: '同じ処理を複数回実行すること。forやwhileを使います。', example: '', link: '' },
+                    { id: 45, category: 'programming', english: 'If / Else', reading: 'イフ / エルス', meaning: '条件分岐', description: '条件によって処理を変えること。「もし〜なら」という処理です。', example: '', link: '' },
+                    { id: 46, category: 'programming', english: 'Library / Package', reading: 'ライブラリ / パッケージ', meaning: '便利機能の集まり', description: '誰かが作った再利用可能なコードの集まり。自分で一から作らなくて済みます。', example: 'pip install openai', link: '' },
+                    { id: 47, category: 'programming', english: 'Debug', reading: 'デバッグ', meaning: 'エラーを直す', description: 'プログラムの問題を見つけて修正すること。', example: 'このエラーをデバッグして', link: '' },
+                    { id: 48, category: 'programming', english: 'Error / Bug', reading: 'エラー / バグ', meaning: '間違い・不具合', description: 'プログラムが正しく動かない状態。エラーメッセージを読んで原因を特定します。', example: '', link: '' },
+                    { id: 49, category: 'programming', english: 'Terminal / Console', reading: 'ターミナル / コンソール', meaning: 'コマンド入力画面', description: '文字でコンピュータに指示を出す画面。黒い画面とも呼ばれます。', example: 'ターミナルで python script.py を実行', link: '' },
+                    { id: 50, category: 'programming', english: 'Path', reading: 'パス', meaning: 'ファイルの場所', description: 'ファイルがある場所を示す文字列。/Users/name/file.txtのように書きます。', example: '', link: '' },
+
+                    // === Web・API ===
+                    { id: 51, category: 'web-api', english: 'HTTP / HTTPS', reading: 'エイチティーティーピー', meaning: '通信プロトコル', description: 'ウェブの通信ルール。HTTPSは暗号化されており安全です。', example: '', link: '' },
+                    { id: 52, category: 'web-api', english: 'URL', reading: 'ユーアールエル', meaning: 'ウェブアドレス', description: 'ウェブページやAPIの場所を示す文字列。https://example.comのような形式。', example: '', link: '' },
+                    { id: 53, category: 'web-api', english: 'Request / Response', reading: 'リクエスト / レスポンス', meaning: '要求と応答', description: 'サーバーへの要求とその返答。APIを使う際の基本概念です。', example: 'APIにリクエストを送信して、レスポンスを受け取る', link: '' },
+                    { id: 54, category: 'web-api', english: 'JSON', reading: 'ジェイソン', meaning: 'データ形式', description: 'データを交換するための軽量な形式。{"key": "value"}の形で書きます。AIのAPIでよく使用。', example: '{"model": "gpt-4", "messages": [...]}', link: '' },
+                    { id: 55, category: 'web-api', english: 'API Key', reading: 'エーピーアイキー', meaning: 'APIの鍵', description: 'APIを使うための秘密の文字列。絶対に他人に見せてはいけません。', example: 'sk-xxxxxxxxxxxxxxx', link: '' },
+                    { id: 56, category: 'web-api', english: 'Status Code', reading: 'ステータスコード', meaning: '結果コード', description: 'リクエストの結果を示す数字。200=成功、400=クライアントエラー、500=サーバーエラー。', example: '200 OK / 401 Unauthorized / 500 Error', link: '' },
+                    { id: 57, category: 'web-api', english: 'Rate Limit', reading: 'レートリミット', meaning: '使用制限', description: '一定時間内にAPIを呼び出せる回数の制限。超えるとエラーになります。', example: 'rate limitに達したので1分待ってください', link: '' },
+                    { id: 58, category: 'web-api', english: 'Webhook', reading: 'ウェブフック', meaning: '自動通知の仕組み', description: 'イベント発生時に自動でURLを呼び出す仕組み。リアルタイム連携に使います。', example: 'Slackにwebhookで通知を送る', link: '' },
+                    { id: 59, category: 'web-api', english: 'Latency', reading: 'レイテンシー', meaning: '応答時間', description: 'リクエストを送ってから結果が返るまでの時間。短いほど快適です。', example: 'APIのlatencyが500msを超えている', link: '', isNew: true },
+                    { id: 60, category: 'web-api', english: 'Throughput', reading: 'スループット', meaning: '処理量', description: '一定時間内に処理できるリクエストの数。高いほど多くの処理ができます。', example: '', link: '', isNew: true },
+
+                    // === データ関連 ===
+                    { id: 61, category: 'data', english: 'Data', reading: 'データ', meaning: 'データ', description: '情報や数値の集まり。AIは大量のデータから学習します。', example: '', link: '' },
+                    { id: 62, category: 'data', english: 'CSV', reading: 'シーエスブイ', meaning: 'カンマ区切りファイル', description: 'カンマで区切られたデータ形式。Excelで開けます。データ分析でよく使います。', example: 'data.csvを読み込んで分析して', link: '' },
+                    { id: 63, category: 'data', english: 'JSON', reading: 'ジェイソン', meaning: '構造化データ形式', description: '階層構造を持つデータ形式。APIのやり取りや設定ファイルによく使われます。', example: '', link: '' },
+                    { id: 64, category: 'data', english: 'Export / Import', reading: 'エクスポート / インポート', meaning: '書き出し / 読み込み', description: 'データを外部に出力したり、外部から取り込むこと。', example: '結果をExcel形式でエクスポートして', link: '' },
+                    { id: 65, category: 'data', english: 'Parse', reading: 'パース', meaning: '解析', description: 'データを構造化して読み取ること。JSONやHTMLの解析など。', example: '', link: '' },
+                    { id: 66, category: 'data', english: 'Extract', reading: 'エクストラクト', meaning: '抽出', description: 'データの中から必要な部分だけを取り出すこと。', example: '文章から日付だけを抽出して', link: '' },
+                    { id: 67, category: 'data', english: 'Transform', reading: 'トランスフォーム', meaning: '変換', description: 'データの形式や構造を変えること。', example: 'JSONからCSVに変換する', link: '' },
+                    { id: 68, category: 'data', english: 'Filter / Sort', reading: 'フィルター / ソート', meaning: '絞り込み / 並び替え', description: '条件に合うデータを選んだり、順序を変えたりすること。', example: '売上100万以上でフィルターして日付順にソート', link: '' },
+                    { id: 69, category: 'data', english: 'Vector Database', reading: 'ベクターデータベース', meaning: 'ベクトルDB', description: '文章や画像を数値化（ベクトル化）して保存するDB。RAGや類似検索に使用。', example: 'Pineconeにドキュメントを保存', link: '', isNew: true },
+                    { id: 70, category: 'data', english: 'Structured / Unstructured', reading: 'ストラクチャード / アンストラクチャード', meaning: '構造化 / 非構造化', description: '整理されたデータ（表）と整理されていないデータ（文章、画像）の区別。', example: '', link: '' },
+
+                    // === AIツール ===
+                    { id: 71, category: 'tools', english: 'ChatGPT', reading: 'チャットジーピーティー', meaning: 'OpenAIの対話AI', description: 'OpenAIが提供する対話型AI。GPT-4などのモデルを使用。世界で最も広く使われています。', example: 'ChatGPTでアイデア出しをする', link: 'https://chat.openai.com' },
+                    { id: 72, category: 'tools', english: 'Claude', reading: 'クロード', meaning: 'Anthropicの対話AI', description: 'Anthropicが開発した対話型AI。長文処理と安全性に強み。Claude 3が最新版。', example: 'Claudeで長い文書を要約する', link: 'https://claude.ai' },
+                    { id: 73, category: 'tools', english: 'Gemini', reading: 'ジェミニ', meaning: 'GoogleのAI', description: 'Googleが開発したAI。検索やGoogleサービスと連携しています。', example: '', link: 'https://gemini.google.com' },
+                    { id: 74, category: 'tools', english: 'Copilot', reading: 'コパイロット', meaning: 'MicrosoftのAI', description: 'MicrosoftのAIアシスタント。Office製品やWindows、GitHubに統合されています。', example: '', link: 'https://copilot.microsoft.com' },
+                    { id: 75, category: 'tools', english: 'Perplexity', reading: 'パープレキシティ', meaning: 'AI検索エンジン', description: 'AIを使った検索エンジン。出典付きで回答してくれるのが特徴。', example: '最新ニュースをPerplexityで調べる', link: 'https://perplexity.ai', isNew: true },
+                    { id: 76, category: 'tools', english: 'NotebookLM', reading: 'ノートブックエルエム', meaning: 'Google文書分析AI', description: 'Googleの文書分析AI。PDFやドキュメントをアップロードして質問できます。', example: '論文をNotebookLMで分析', link: 'https://notebooklm.google.com', isNew: true },
+                    { id: 77, category: 'tools', english: 'Cursor', reading: 'カーソル', meaning: 'AIコードエディタ', description: 'AIが組み込まれたコードエディタ。自然言語でコードを書けます。', example: 'Cursorでコードを自動生成', link: 'https://cursor.sh', isNew: true },
+                    { id: 78, category: 'tools', english: 'DALL-E / Midjourney', reading: 'ダリ / ミッドジャーニー', meaning: '画像生成AI', description: 'テキストから画像を生成するAI。クリエイティブな画像作成に使用。', example: '「夕日と海」の画像を生成して', link: '' },
+                    { id: 79, category: 'tools', english: 'Stable Diffusion', reading: 'ステーブルディフュージョン', meaning: '画像生成AI', description: 'オープンソースの画像生成AI。ローカルでも実行可能。', example: '', link: 'https://stability.ai' },
+                    { id: 80, category: 'tools', english: 'Whisper', reading: 'ウィスパー', meaning: '音声認識AI', description: 'OpenAIの音声認識AI。多言語の文字起こしが得意。', example: 'Whisperで会議の文字起こし', link: '' },
+                    { id: 81, category: 'tools', english: 'Python', reading: 'パイソン', meaning: 'プログラミング言語', description: 'AI・データ分析で最も使われる言語。読みやすく初心者にもおすすめ。', example: '', link: 'https://python.org' },
+                    { id: 82, category: 'tools', english: 'GitHub', reading: 'ギットハブ', meaning: 'コード管理サービス', description: 'ソースコードの保存・共有・バージョン管理サービス。開発者必須。', example: '', link: 'https://github.com' },
+                    { id: 83, category: 'tools', english: 'Google Colab', reading: 'グーグルコラボ', meaning: 'オンラインPython環境', description: 'ブラウザでPythonを実行できる無料サービス。GPUも使えます。', example: '', link: 'https://colab.research.google.com' },
+                    { id: 84, category: 'tools', english: 'Zapier / Make', reading: 'ザピアー / メイク', meaning: '自動化ツール', description: 'アプリ同士を連携させて自動化するサービス。ノーコードで使えます。', example: 'Zapierでメールを自動分類する', link: 'https://zapier.com' },
+                    { id: 85, category: 'tools', english: 'Notion', reading: 'ノーション', meaning: 'ドキュメントツール', description: 'メモ、ドキュメント、データベースを一元管理できるツール。AIと連携可能。', example: '', link: 'https://notion.so' },
+
+                    // === ビジネス用語 ===
+                    { id: 86, category: 'business', english: 'Automation', reading: 'オートメーション', meaning: '自動化', description: '手作業をAIやプログラムで自動化すること。業務効率化の要。', example: 'メール返信を自動化する', link: '' },
+                    { id: 87, category: 'business', english: 'Workflow', reading: 'ワークフロー', meaning: '作業の流れ', description: '業務の一連の流れ。AIで効率化できる部分を見つけます。', example: '承認ワークフローを見直す', link: '' },
+                    { id: 88, category: 'business', english: 'Productivity', reading: 'プロダクティビティ', meaning: '生産性', description: '一定時間でどれだけ成果を出せるか。AI活用の主目的。', example: 'AIで生産性を30%向上させる', link: '' },
+                    { id: 89, category: 'business', english: 'ROI', reading: 'アールオーアイ', meaning: '投資対効果', description: 'Return on Investment。投資に対する利益の割合。', example: 'AI導入のROIを計算して', link: '' },
+                    { id: 90, category: 'business', english: 'Use Case', reading: 'ユースケース', meaning: '活用事例', description: 'AIをどのような場面で使うかの具体例。', example: 'カスタマーサポートのAIユースケース', link: '' },
+                    { id: 91, category: 'business', english: 'Cost per Token', reading: 'コストパートークン', meaning: 'トークン単価', description: 'API利用時の1トークンあたりの料金。モデルによって異なります。', example: 'GPT-4はGPT-3.5より高コスト', link: '', isNew: true },
+                    { id: 92, category: 'business', english: 'Draft / Review', reading: 'ドラフト / レビュー', meaning: '下書き / 確認', description: 'AIに下書きを作らせて人間がレビューする。最も効率的なAI活用法。', example: '企画書のドラフトを作成して', link: '' },
+                    { id: 93, category: 'business', english: 'Integration', reading: 'インテグレーション', meaning: '統合・連携', description: '複数のシステムやサービスを連携させること。', example: 'AIをシステムに統合する', link: '' },
+                    { id: 94, category: 'business', english: 'Stakeholder', reading: 'ステークホルダー', meaning: '利害関係者', description: 'プロジェクトに関わる全ての関係者。', example: '', link: '' },
+                    { id: 95, category: 'business', english: 'Scalability', reading: 'スケーラビリティ', meaning: '拡張性', description: '利用者や処理量が増えても対応できる能力。', example: '', link: '' },
+
+                    // === AI指示動詞 ===
+                    { id: 96, category: 'verbs', english: 'Generate / Create', reading: 'ジェネレート / クリエイト', meaning: '生成して / 作成して', description: '新しいコンテンツを作り出すこと。AIへの基本的な指示。', example: 'ブログ記事のアイデアを5つ生成して', link: '' },
+                    { id: 97, category: 'verbs', english: 'Summarize', reading: 'サマライズ', meaning: '要約して', description: '長い文章を短くまとめること。最も使われる指示の一つ。', example: 'この記事を3行で要約して', link: '' },
+                    { id: 98, category: 'verbs', english: 'Explain', reading: 'エクスプレイン', meaning: '説明して', description: '内容をわかりやすく解説すること。', example: 'この概念を初心者向けに説明して', link: '' },
+                    { id: 99, category: 'verbs', english: 'Translate', reading: 'トランスレート', meaning: '翻訳して', description: '言語を変換すること。', example: 'この文章を英語に翻訳して', link: '' },
+                    { id: 100, category: 'verbs', english: 'Analyze', reading: 'アナライズ', meaning: '分析して', description: 'データや情報を詳しく調べること。', example: 'このデータを分析して傾向を教えて', link: '' },
+                    { id: 101, category: 'verbs', english: 'Compare', reading: 'コンペア', meaning: '比較して', description: '複数のものの違いや共通点を示すこと。', example: 'AプランとBプランを比較して', link: '' },
+                    { id: 102, category: 'verbs', english: 'Improve / Rewrite', reading: 'インプルーブ / リライト', meaning: '改善して / 書き直して', description: 'より良くすること。文章の改善に。', example: 'このメールの文章を改善して', link: '' },
+                    { id: 103, category: 'verbs', english: 'Simplify', reading: 'シンプリファイ', meaning: '簡単にして', description: 'わかりやすく単純にすること。', example: 'この説明を簡単にして', link: '' },
+                    { id: 104, category: 'verbs', english: 'List', reading: 'リスト', meaning: '一覧にして', description: '項目を箇条書きで列挙すること。', example: 'メリットを5つリストして', link: '' },
+                    { id: 105, category: 'verbs', english: 'Check / Proofread', reading: 'チェック / プルーフリード', meaning: '確認して / 校正して', description: '内容を検証し、誤りを直すこと。', example: 'この文章の誤字をチェックして', link: '' },
+                    { id: 106, category: 'verbs', english: 'Brainstorm', reading: 'ブレインストーム', meaning: 'アイデア出し', description: '自由にアイデアを出すこと。', example: '新商品のアイデアをブレストして', link: '' },
+                    { id: 107, category: 'verbs', english: 'Outline', reading: 'アウトライン', meaning: '概要を作って', description: '全体の構成を示すこと。', example: 'プレゼンのアウトラインを作って', link: '' },
+
+                    // === 安全・リスク（新カテゴリ） ===
+                    { id: 108, category: 'safety', english: 'Prompt Injection', reading: 'プロンプトインジェクション', meaning: '悪意ある指示の注入', description: 'AIに悪意ある指示を紛れ込ませる攻撃手法。AIを使ったサービス開発時に要注意。', example: '', link: '', isNew: true },
+                    { id: 109, category: 'safety', english: 'Jailbreak', reading: 'ジェイルブレイク', meaning: '制限の回避', description: 'AIの安全制限を回避しようとする試み。「〜のふりをして」などの手法。', example: '', link: '', isNew: true },
+                    { id: 110, category: 'safety', english: 'Guardrails', reading: 'ガードレール', meaning: '安全制限', description: 'AIが危険な出力をしないようにする制限。各AIサービスに組み込まれています。', example: '', link: '', isNew: true },
+                    { id: 111, category: 'safety', english: 'Content Filter', reading: 'コンテンツフィルター', meaning: '出力の制限機能', description: '不適切なコンテンツをAIが出力しないようにするフィルター。', example: '', link: '', isNew: true },
+                    { id: 112, category: 'safety', english: 'Copyright / IP', reading: 'コピーライト / アイピー', meaning: '著作権 / 知的財産権', description: 'AI生成物の権利問題。商用利用時は確認が必要です。', example: 'AIで作った画像の著作権は？', link: '', isNew: true },
+                    { id: 113, category: 'safety', english: 'Data Privacy', reading: 'データプライバシー', meaning: 'データの機密性', description: 'AIに送ったデータがどう扱われるかの問題。機密情報は送らないのが原則。', example: '個人情報をAIに送らないでください', link: '', isNew: true },
+                    { id: 114, category: 'safety', english: 'Deepfake', reading: 'ディープフェイク', meaning: 'AI偽造コンテンツ', description: 'AIで作られた偽の動画や画像。詐欺や偽情報に悪用されるリスク。', example: '', link: '', isNew: true },
+                    { id: 115, category: 'safety', english: 'Watermark', reading: 'ウォーターマーク', meaning: '電子透かし', description: 'AI生成物であることを示す埋め込み情報。検出に使われます。', example: '', link: '', isNew: true },
+                    { id: 116, category: 'safety', english: 'Fact-check', reading: 'ファクトチェック', meaning: '事実確認', description: 'AIの回答が正しいか確認すること。ハルシネーション対策に必須。', example: 'AIの回答を必ずファクトチェックしてください', link: '' },
+                    { id: 117, category: 'safety', english: 'Human in the Loop', reading: 'ヒューマンインザループ', meaning: '人間による確認', description: 'AIの出力を人間が確認・承認する仕組み。重要な判断には必須。', example: '', link: '', isNew: true },
+
+                    // === 2025年トレンド（新カテゴリ） ===
+                    { id: 118, category: 'trends', english: 'Agentic AI', reading: 'エージェンティックAI', meaning: '自律型AI', description: '目標を与えると自分で計画を立てて実行するAI。2024-2025年の最重要トレンド。', example: 'AIエージェントにリサーチを任せる', link: '', isNew: true },
+                    { id: 119, category: 'trends', english: 'AI Agent', reading: 'AIエージェント', meaning: '自律動作するAI', description: '複数のツールを組み合わせて自動的にタスクを実行するAIプログラム。', example: '', link: '', isNew: true },
+                    { id: 120, category: 'trends', english: 'MCP (Model Context Protocol)', reading: 'エムシーピー', meaning: 'モデル連携プロトコル', description: 'Anthropicが発表したAIと外部ツールを連携させる標準規格。2024年後半の注目技術。', example: 'MCPでAIとGitHubを連携', link: '', isNew: true },
+                    { id: 121, category: 'trends', english: 'Vibe Coding', reading: 'バイブコーディング', meaning: 'AIと自然言語でプログラミング', description: '自然言語でAIに指示してコードを書く新しい開発スタイル。「雰囲気でコーディング」。', example: '「ユーザー登録フォームを作って」と指示', link: '', isNew: true },
+                    { id: 122, category: 'trends', english: 'Reasoning Model', reading: 'リーズニングモデル', meaning: '推論モデル', description: '複雑な問題を段階的に考えるAI。OpenAI o1、DeepSeek R1など。', example: '数学問題をo1で解く', link: '', isNew: true },
+                    { id: 123, category: 'trends', english: 'o1 / o3', reading: 'オーワン / オースリー', meaning: 'OpenAIの推論モデル', description: 'OpenAIの新しい推論特化モデル。複雑な問題解決に強い。', example: '', link: 'https://openai.com', isNew: true },
+                    { id: 124, category: 'trends', english: 'DeepSeek', reading: 'ディープシーク', meaning: '中国発のAIモデル', description: '中国企業が開発した高性能AI。低コストで注目されています。', example: '', link: 'https://deepseek.com', isNew: true },
+                    { id: 125, category: 'trends', english: 'Sora', reading: 'ソラ', meaning: 'OpenAIの動画生成AI', description: 'テキストから高品質な動画を生成できるAI。2024年に発表。', example: '「猫が走る」動画をSoraで生成', link: '', isNew: true },
+                    { id: 126, category: 'trends', english: 'Artifacts / Canvas', reading: 'アーティファクツ / キャンバス', meaning: 'AI出力の編集機能', description: 'AIの出力をその場で編集できる機能。Claudeのアーティファクツ、ChatGPTのキャンバスなど。', example: '', link: '', isNew: true },
+                    { id: 127, category: 'trends', english: 'Computer Use', reading: 'コンピューターユース', meaning: 'AIによるPC操作', description: 'AIが人間の代わりにマウスやキーボードを操作する機能。Claude 3.5で登場。', example: 'AIにブラウザ操作を任せる', link: '', isNew: true }
+                ],
+
+                get totalCount() {
+                    return this.terms.length;
+                },
+
+                get checkedCount() {
+                    return this.checkedTerms.length;
+                },
+
+                get progressPercent() {
+                    return Math.round((this.checkedCount / this.totalCount) * 100);
+                },
+
+                get filteredTerms() {
+                    let result = this.terms;
+
+                    if (this.searchQuery) {
+                        const query = this.searchQuery.toLowerCase();
+                        result = result.filter(t =>
+                            t.english.toLowerCase().includes(query) ||
+                            t.reading.toLowerCase().includes(query) ||
+                            t.meaning.includes(query) ||
+                            t.description.includes(query)
+                        );
+                    }
+
+                    if (this.filterLevel === 'unchecked') {
+                        result = result.filter(t => !this.checkedTerms.includes(t.id));
+                    } else if (this.filterLevel === 'new') {
+                        result = result.filter(t => t.isNew);
+                    } else if (this.filterLevel !== 'all') {
+                        const catIds = this.categories.filter(c => c.level === this.filterLevel).map(c => c.id);
+                        result = result.filter(t => catIds.includes(t.category));
+                    }
+
+                    return result;
+                },
+
+                get filteredCategories() {
+                    const termCategoryIds = [...new Set(this.filteredTerms.map(t => t.category))];
+                    return this.categories.filter(c => termCategoryIds.includes(c.id));
+                },
+
+                getCategoryCount(categoryId) {
+                    return this.filteredTerms.filter(t => t.category === categoryId).length;
+                },
+
+                getTermsByCategory(categoryId) {
+                    return this.filteredTerms.filter(t => t.category === categoryId);
+                },
+
+                getLevelLabel(level) {
+                    const labels = { basic: '基礎', applied: '応用', advanced: '専門' };
+                    return labels[level];
+                },
+
+                toggleCard(id) {
+                    if (this.openCards.includes(id)) {
+                        this.openCards = this.openCards.filter(i => i !== id);
+                    } else {
+                        this.openCards.push(id);
+                    }
+                },
+
+                isChecked(id) {
+                    return this.checkedTerms.includes(id);
+                },
+
+                toggleCheck(id) {
+                    if (this.checkedTerms.includes(id)) {
+                        this.checkedTerms = this.checkedTerms.filter(i => i !== id);
+                    } else {
+                        this.checkedTerms.push(id);
+                    }
+                    localStorage.setItem('checkedTerms', JSON.stringify(this.checkedTerms));
+                },
+
+                scrollToSection(id) {
+                    this.activeCategory = id;
+                    this.sidebarOpen = false;
+                    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                },
+
+                scrollToTop() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                },
+
+                copyText(text) {
+                    navigator.clipboard.writeText(text);
+                    alert('コピーしました！ChatGPTに貼り付けて試してみましょう');
+                },
+
+                tryInChatGPT(text) {
+                    navigator.clipboard.writeText(text);
+                    window.open('https://chat.openai.com', '_blank');
+                },
+
+                speak(term) {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+
+                        this.speakingId = term.id;
+
+                        // 英語を読み上げ
+                        const engUtterance = new SpeechSynthesisUtterance(term.english);
+                        engUtterance.lang = 'en-US';
+                        engUtterance.rate = this.speechRate;
+
+                        // 日本語で意味を読み上げ
+                        const jpnUtterance = new SpeechSynthesisUtterance(term.meaning);
+                        jpnUtterance.lang = 'ja-JP';
+                        jpnUtterance.rate = this.speechRate;
+
+                        jpnUtterance.onend = () => {
+                            this.speakingId = null;
+                        };
+
+                        engUtterance.onend = () => {
+                            setTimeout(() => {
+                                window.speechSynthesis.speak(jpnUtterance);
+                            }, 300);
+                        };
+
+                        window.speechSynthesis.speak(engUtterance);
+                    } else {
+                        alert('お使いのブラウザは読み上げ機能に対応していません');
+                    }
+                },
+
+                closeTutorial() {
+                    this.showTutorial = false;
+                    if (this.dontShowAgain) {
+                        localStorage.setItem('hideTutorial', 'true');
+                    }
+                },
+
+                init() {
+                    window.addEventListener('scroll', () => {
+                        this.showScrollTop = window.scrollY > 300;
+                    });
+
+                    this.$watch('darkMode', (val) => {
+                        localStorage.setItem('darkMode', val);
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
